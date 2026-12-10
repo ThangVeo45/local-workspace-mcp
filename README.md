@@ -7,7 +7,7 @@ Remote MCP Server (chuẩn **Streamable HTTP** + **OAuth 2.1 DCR/PKCE** tích h�
 ## Điểm nổi bật
 
 - **Chuẩn MCP Streamable HTTP & OAuth 2.1 tự thân:** Cài đặt bằng raw ASGI middleware (`OAuthASGIWrapper`, không dùng `BaseHTTPMiddleware` làm hỏng luồng SSE), hỗ trợ sẵn RFC 9728 Protected Resource Metadata, RFC 8414 Authorization Server Metadata, Dynamic Client Registration (DCR), PKCE `S256` và lưu token băm `HMAC-SHA256` trong SQLite. Khi thêm vào Gemini Web chỉ cần dán duy nhất URL `https://<domain>/mcp`.
-- **Hộp cát bảo mật đa lớp (`SandboxPolicy` + `bubblewrap`):**
+- **Sandbox bảo mật đa lớp (`SandboxPolicy` + `bubblewrap`):**
   - Chặn tuyệt đối Path Traversal, Symlink vượt rào và tự động từ chối truy cập/che rỗng (`/dev/null`) các file nhạy cảm (`.env`, `*.key`, `*.pem`, `.ssh`, `.git/config`, `.git/hooks`).
   - **Linux / VPS (`MCP_EXEC_MODE=isolated`):** Cô lập lệnh chạy bên trong `bubblewrap` (`--unshare-all`, `--clearenv`, `--die-with-parent`, mặc định khóa mạng `isolated_network: false`, cơ chế *fail-closed* nếu thiếu `bwrap`).
   - **Windows / Local Dev (`MCP_EXEC_MODE=strict`):** Chạy `shell=False`, cấm mọi trình thông dịch trên máy thật, chỉ cho phép các subcommand `git` an toàn và khóa cứng các cờ vượt rào (`-C`, `-c`, `--git-dir`, `--work-tree`, `--ext-diff`...).
