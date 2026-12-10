@@ -1,0 +1,27 @@
+[Unit]
+Description=Local Workspace Remote MCP Server (Streamable HTTP + OAuth 2.1)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=__MCP_USER__
+Group=__MCP_USER__
+WorkingDirectory=__INSTALL_DIR__
+EnvironmentFile=__INSTALL_DIR__/.env
+ExecStart=__INSTALL_DIR__/.venv/bin/python __INSTALL_DIR__/server.py
+Restart=always
+RestartSec=3
+
+# Resource & hardening guardrails (cgroup MemoryMax avoids breaking Node.js/V8 RLIMIT_AS).
+# Note: NoNewPrivileges is intentionally omitted so Ubuntu 24.04 AppArmor allows the unprivileged
+# 'mcp' user (which has no sudo/suid rights) to transition into /etc/apparmor.d/bwrap for userns isolation.
+MemoryMax=1G
+TasksMax=256
+PrivateTmp=yes
+
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,66 @@
+{
+  "allowed_dirs": [
+    "/home/mcp/workspace"
+  ],
+  "denied_patterns": [
+    ".env",
+    ".env.*",
+    "*.pem",
+    "*.key",
+    "*.pfx",
+    "id_rsa*",
+    "id_ed25519*",
+    ".ssh",
+    ".aws",
+    "secrets*",
+    ".git"
+  ],
+  "ignored_dirs": [
+    ".git",
+    "node_modules",
+    ".venv",
+    "venv",
+    "__pycache__",
+    "dist",
+    "build",
+    ".next",
+    "graphify-out"
+  ],
+  "allowed_commands": [
+    "git"
+  ],
+  "allowed_subcommands": {
+    "git": [
+      "status",
+      "diff",
+      "log",
+      "show",
+      "branch",
+      "add",
+      "commit",
+      "checkout",
+      "switch"
+    ]
+  },
+  "denied_commands": [],
+  "isolated_network": false,
+  "enabled_tools": [
+    "list_dir",
+    "read_file",
+    "write_file",
+    "edit_file",
+    "search_files",
+    "grep_text",
+    "run_command",
+    "workspace_brief",
+    "graph_query",
+    "graph_path",
+    "graph_rebuild"
+  ],
+  "max_file_bytes": 524288,
+  "command_timeout_sec": 30,
+  "isolated_timeout_sec": 120,
+  "max_output_chars": 20000,
+  "max_graph_bytes": 10485760,
+  "audit_log_file": "mcp_audit.log"
+}
